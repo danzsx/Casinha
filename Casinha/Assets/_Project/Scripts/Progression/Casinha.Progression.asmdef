@@ -1,0 +1,17 @@
+{
+    "name": "Casinha.Progression",
+    "rootNamespace": "Casinha.Progression",
+    "references": [
+        "Casinha.Core",
+        "Casinha.Catalog"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

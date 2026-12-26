@@ -1,0 +1,31 @@
+{
+    "name": "Casinha.Tests.PlayMode",
+    "rootNamespace": "Casinha.Tests.PlayMode",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Casinha.Core",
+        "Casinha.Catalog",
+        "Casinha.Persistence",
+        "Casinha.Architecture",
+        "Casinha.World",
+        "Casinha.Audio",
+        "Casinha.Progression",
+        "Casinha.Platform",
+        "Casinha.Interaction",
+        "Casinha.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

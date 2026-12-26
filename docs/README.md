@@ -22,12 +22,12 @@ Antes de qualquer implementação, refatoração ou decisão de arte/design, lei
 
 | Campo | Valor |
 |---|---|
-| **Versão atual** | `0.1.0` (Alfa interna Windows x64 — Mono) |
+| **Versão atual** | `0.1.0-phase0` (Fundação modular concluída — Windows x64) |
 | **Motor** | Unity `6000.7.1f1 (d6f3d73be958)` · URP `17.7.0` (Forward+, Linear) |
-| **Fase atual** | **Pré-Fase 0** — Diagnóstico consolidado e planejamento comercial concluídos |
-| **Controle de versão** | Ausente (projeto em OneDrive, sem repositório Git/LFS inicializado) |
+| **Fase atual** | **Fase 0 Concluída** → Pronto para **Fase 1 (Motor de Liberdade Arquitetônica)** |
+| **Controle de versão** | Git + Git LFS ativos (`main`, tag `v0.1.0-baseline` preservada) |
 | **Marco prioritário** | **Vertical Slice jogável da Casa do Ipê** (conclusão das Fases 0–3) |
-| **Próximo passo recomendado** | Iniciar **Fase 0** — Git + Git LFS, avaliação Unity `6000.7.1f1` vs LTS, estrutura `.asmdef`, correção dos bugs P0 e migração para Command Pattern / Save v2 |
+| **Próximo passo recomendado** | Iniciar **Fase 1** — Grafo topológico real de paredes, aberturas livres, colocação contínua, fixação em paredes/tetos, gizmos 3D e telhados integrados |
 
 ---
 

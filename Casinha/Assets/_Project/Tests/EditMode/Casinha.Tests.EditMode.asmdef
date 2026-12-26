@@ -1,0 +1,30 @@
+{
+    "name": "Casinha.Tests.EditMode",
+    "rootNamespace": "Casinha.Tests.EditMode",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Casinha.Core",
+        "Casinha.Catalog",
+        "Casinha.Persistence",
+        "Casinha.Architecture",
+        "Casinha.World",
+        "Casinha.Progression"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

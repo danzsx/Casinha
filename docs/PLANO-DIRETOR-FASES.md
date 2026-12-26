@@ -51,12 +51,12 @@ Antes de escalar todos os **120+ itens do catálogo**, mais biomas ou integraç�
   - `BUG-02`: corrigir orientação/modelo provisório do `Pendente`.
   - `BUG-03`: eliminar gimbal lock no Modo Foto.
   - `BUG-04`: limpar `CopyPasteTestComponent2` de `DefaultVolumeProfile.asset`.
-- **Quality Gates (DoD)**:
-  - [ ] Repositório Git + LFS funcionando com tag `v0.1.0-baseline` e build limpa reprodutível via CLI.
-  - [ ] Zero referências à `partial class Jogo` monolítica e zero índices numéricos mágicos de itens no código de negócio.
-  - [ ] 100% dos saves v1 existentes (`Antes/Reforma.json`, `Reforma.json`, `Lote.json`) abrem sem perda via `SaveMigratorV1ToV2`.
-  - [ ] Suíte `EditMode` + `PlayMode` rodando verde sem erros no console.
-  - [ ] Bugs P0 (`BUG-01` a `BUG-04`) encerrados e validados.
+- **Quality Gates (DoD) — ✅ CONCLUÍDA**:
+  - [x] Repositório Git + LFS funcionando com tag `v0.1.0-baseline` e build limpa reprodutível via CLI (`CASINHA BUILD OK • 116.592.780 bytes`).
+  - [x] Zero referências à `partial class Jogo` monolítica e zero índices numéricos mágicos de itens no código de negócio (13 assemblies `.asmdef` + `CatalogIds`).
+  - [x] 100% dos saves v1 existentes (`Antes/Reforma.json` 63 peças, `Reforma.json` 87 peças, `Lote.json` 5 peças) abrem sem perda via `SaveMigratorV1ToV2`.
+  - [x] Suíte `EditMode` (9/9) + `PlayMode` (3/3) rodando verde via Unity Test Framework sem erros no console.
+  - [x] Bugs P0 (`BUG-01` a `BUG-04`) encerrados e cobertos por testes de regressão automatizados.
 - **Riscos e mitigação**: Quebra de compatibilidade de arquivos antigos → manter os JSONs de `Verificacao/` como fixture permanente de teste de migração.
 
 ---

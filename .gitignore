@@ -39,6 +39,7 @@
 # Local verification logs, temporary outputs and backups (keep JSON fixtures & RESULTADOS.md)
 /Verificacao/*.log
 /Verificacao/*.bak
+/Verificacao/*.xml
 /Verificacao/teste.json
 /Verificacao/Antes/*.log
 /Verificacao/Antes/*.zip

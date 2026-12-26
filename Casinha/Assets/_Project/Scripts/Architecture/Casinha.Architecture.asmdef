@@ -1,0 +1,17 @@
+{
+    "name": "Casinha.Architecture",
+    "rootNamespace": "Casinha.Architecture",
+    "references": [
+        "Casinha.Core",
+        "Casinha.Catalog"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

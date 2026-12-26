@@ -1,0 +1,24 @@
+{
+    "name": "Casinha.UI",
+    "rootNamespace": "Casinha.UI",
+    "references": [
+        "Casinha.Core",
+        "Casinha.Catalog",
+        "Casinha.Architecture",
+        "Casinha.World",
+        "Casinha.Audio",
+        "Casinha.Progression",
+        "Casinha.Persistence",
+        "Casinha.Platform",
+        "Casinha.Interaction"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

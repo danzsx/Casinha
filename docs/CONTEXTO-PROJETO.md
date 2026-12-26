@@ -77,39 +77,36 @@ Referência: `Casinha-Kit/Casinha/Casinha-Guia.pdf` (10 páginas) e `Casinha-Kit
 
 ---
 
-## 4. Inventário Técnico Atual (Linha de Base `v0.1.0`)
+## 4. Inventário Técnico Atual (Pós-Fase 0 · `v0.1.0-phase0`)
 
 ### 4.1 Motor, Pipeline e Pacotes
 
 - **Unity**: `6000.7.1f1 (d6f3d73be958)` instalado em `C:\Program Files\Unity\Hub\Editor\6000.7.1f1`.
-- **Pipeline gráfico**: URP `17.7.0` (`PC_RPAsset.asset`, `PC_Renderer.asset` com Forward+ `m_RenderingMode: 2`, Color Space Linear `m_ActiveColorSpace: 1`, HDR ativo, MSAA 2x, SSAO ativo).
-- **Entrada ativa**: `activeInputHandler: 2` (Both — legado `UnityEngine.Input` usado nos scripts; `com.unity.inputsystem` `6.7.0` instalado e ocioso).
-- **Pacotes já instalados e subutilizados**: `com.unity.cinemachine` (`6.7.0`), `com.unity.inputsystem` (`6.7.0`), `com.unity.ugui` (`2.7.0`), `com.unity.test-framework` (`1.9.0`), `com.unity.timeline` (`6.7.0`), `com.unity.ai.navigation` (`2.0.17`), `com.unity.modules.localizationruntime`.
-- **Cena inicial**: `Casinha/Assets/Scenes/Casinha.unity` vazia; `StartGame()` em `Jogo.cs` (`[RuntimeInitializeOnLoadMethod]`) instancia toda a aplicação em runtime.
-- **Compilação atual**: `Casinha/Assets/Editor/Entrega.cs` gera `../Jogar/Casinha.exe` (Windows x64, Mono, janela `1366×768` redimensionável).
+- **Pipeline gráfico**: URP `17.7.0` (`PC_RPAsset.asset`, `PC_Renderer.asset` com Forward+ `m_RenderingMode: 2`, Color Space Linear `m_ActiveColorSpace: 1`, HDR ativo, MSAA 2x, SSAO ativo). `DefaultVolumeProfile.asset` limpo de componentes órfãos (`BUG-04`).
+- **Entrada ativa**: `activeInputHandler: 2` (Both — legado `UnityEngine.Input` usado nos scripts; `com.unity.inputsystem` `6.7.0` instalado para migração na Fase 4).
+- **Pacotes instalados**: `com.unity.test-framework` (`1.9.0`, **ativo** com 9 testes EditMode + 3 testes PlayMode), `com.unity.cinemachine` (`6.7.0`, Fase 2), `com.unity.inputsystem` (`6.7.0`, Fase 4), `com.unity.ugui` (`2.7.0`), `com.unity.timeline` (`6.7.0`), `com.unity.ai.navigation` (`2.0.17`), `com.unity.modules.localizationruntime` (Fase 4).
+- **Cena inicial**: `Casinha/Assets/Scenes/Casinha.unity` vazia; composition root `Casinha.UI.CasinhaApp` (`[RuntimeInitializeOnLoadMethod]`) inicializa todos os serviços modulares.
+- **Compilação CLI**: `Casinha/Assets/_Project/Scripts/Editor/BuildPipelineCli.cs` (`Casinha.Editor.BuildPipelineCli.BuildWindows`) gera `../Jogar/Casinha.exe` (Windows x64) sem assemblies de teste.
 
-### 4.2 Código Existente (`Casinha/Assets/Scripts/` — 16 arquivos, ~5.000 linhas)
+### 4.2 Estrutura Modular Atual (`Casinha/Assets/_Project/` — 13 `.asmdef`)
 
-| Arquivo | Linhas | Responsabilidade atual |
-|---|---|---|
-| `Jogo.cs` | 716 | Bootstrap, loop de edição, câmera orbital, undo/redo, persistência `.tmp`/`.bak`, preview/vínculos |
-| `Interface.cs` | 764 | Toda a UI em IMGUI legado (`OnGUI`), catálogo, inspetor, modais, encomendas |
-| `Catalogo.cs` | 751 | Lista plana `Oficina.items` (120 itens) e geração procedural genérica |
-| `Passeio.cs` | 450 | Primeira/terceira pessoa, interação, avatar procedural, modo foto, áudio/síntese |
-| `Arquitetura.cs` | 441 | Modelos `Casa`/`Peca`, paleta 24 cores, geração procedural de paredes, pisos, arcos, telhados |
-| `Verificacao.cs` | 365 | Ensaio automatizado in-build (`-verificar`), capturas PNG e benchmark 300 peças |
-| `TerrenoEditor.cs` | 251 | Pincel de relevo (240 carimbos), `VistaRua`, `Planta`, `GerarComodo`, `Entrar`, grade |
-| `Bairro.cs` | 212 | Geração procedural das 3 casas-vitrine (`Casa do Ipê`, `Sobrado da Rua`, `Casa da Restinga`) |
-| `Contorno.cs` | 187 | Triangulação ear-clipping (`Slab`), `Split`, `BuildFloor` por contorno |
-| `Paisagem.cs` | 187 | Heightmap `160×160` com regularização sob pisos térreos, morros, mar, árvores e grama |
-| `Marcenaria.cs` | 180 | 6 peças hero artesanais (`Poltrona`, `MesaPalha`, `Tapete`, `Aparador`, `Gato`, `Petala`/cobogó) |
-| `Preferencias.cs` | 127 | Remapeamento de teclas, acessibilidade (`Movimento suave`, tamanho de texto), abafamento sonoro |
-| `Miniaturas.cs` | 71 | Renderização runtime `108×108` de ícones do catálogo em `RenderTexture` |
-| `Contato.cs` | 65 | Mapa RGBA `512×512` em CPU para oclusão de contato de até 4 pavimentos |
-| `Escala.cs` | 57 | Constantes métricas (`1u = 1m`: andar `3m`, parede `0.18m`, olhos `1.63m`, porta `1.10m`, janela `1.80m`) |
-| `Forma.cs` | 136 | Construtor de malhas procedurais (`Q`, `Box`, `Bar`, `Rod`, `Ball`) — apenas posição e cor de vértice |
+| Assembly (`.asmdef`) | Responsabilidade |
+|---|---|
+| `Casinha.Core` | `Escala`, `Palette`, `PolygonMath`, modelos v1 (`Casa`/`Peca`), **Save Schema v2** (`LotDocument`), **Command Pattern** (`CommandHistory` + comandos), `GameSession` |
+| `Casinha.Catalog` | `CatalogItemDefinition` / `CatalogDatabase` (`ScriptableObject`), `CatalogIds` (137 `StableId`s permanentes), `CatalogRegistry` (zero índices mágicos) |
+| `Casinha.Persistence` | `AtomicFileIO` (`.tmp`/`.bak`), `SaveValidatorV1`, `SaveMigratorV1ToV2` (com ponte v2↔v1), `SaveRepository` (cache de slots — `BUG-01` corrigido) |
+| `Casinha.Architecture` | `Forma`, `PieceMeshBuilder` (paredes, telhados, pisos, marcenaria hero e catálogo com `Pendente` corrigido — `BUG-02`), `WallOperations` |
+| `Casinha.World` | `Paisagem`, `Bairro` (3 casas-vitrine por `StableId`), `ContactShadowMap`, `WorldSceneRenderer` (sync incremental por revisão) |
+| `Casinha.Audio` | `SoundscapeController` (música, ambiência, abafamento interno, toques) |
+| `Casinha.Progression` | `CommissionSystem` (6 encomendas avaliadas por `StableId`/categorias) |
+| `Casinha.Platform` | `UserPreferences` (remapeamento, acessibilidade, sensibilidade, FOV, volumes) |
+| `Casinha.Interaction` | `BuildEditorController` (comandos, vínculos, relevo), `ExplorationController` (1ª/3ª pessoa e Modo Foto sem gimbal lock — `BUG-03`), `ThumbnailRenderer` |
+| `Casinha.UI` | `LegacyHudController` (cache de estilos e slots; até migração UI Toolkit na Fase 4), `CasinhaApp` (composition root) |
+| `Casinha.Editor` | `BuildPipelineCli` (menu `Casinha/Gerar Windows`, CLI `-executeMethod`, sincronizador `CatalogDatabase`) |
+| `Casinha.Tests.EditMode` | 9 testes NUnit (`UNITY_INCLUDE_TESTS`): catálogo (137), `BUG-01`/`02`/`04`, migração v1→v2 nos 3 fixtures reais, `CommandHistory`, `Bairro` |
+| `Casinha.Tests.PlayMode` | 3 testes NUnit (`UNITY_INCLUDE_TESTS`): navegação + escada nas 3 casas, câmeras 1ª/3ª pessoa, `BUG-03` Modo Foto, vínculos e 20 ciclos Undo/Redo |
 
-**Shaders atuais (`Casinha/Assets/Resources/`)**: `Barro.shader` (70 linhas, shader único para tudo) e `Ceu.shader` (28 linhas).
+**Shaders atuais (`Casinha/Assets/Resources/`)**: `Barro.shader` (70 linhas) e `Ceu.shader` (28 linhas) — previstos para substituição completa na Fase 3.
 
 ### 4.3 Métricas de Linha de Base (`Verificacao/play11.log` — 1080p, AMD Radeon Graphics, D3D11)
 
@@ -120,12 +117,12 @@ Referência: `Casinha-Kit/Casinha/Casinha-Guia.pdf` (10 páginas) e `Casinha-Kit
 
 ### 4.4 Ambiente Local e Pendências Críticas
 
-- **Sem Git / LFS**: o workspace está dentro de `OneDrive\Documentos\Casinha - cozy game` e nem `git` nem `blender` estão instalados no `PATH` atual.
+- **Git + Git LFS ativos**: repositório inicializado na raiz (`C:\Program Files\Git\cmd\git.exe` 2.55.0 + `git-lfs` 3.7.1, branch `main`, tag `v0.1.0-baseline` preservada), ignorando `Library/`, `Temp/`, `Logs/`, `Jogar/`, `*.zip` e logs temporários. (Blender ainda não instalado no `PATH` — necessário para produção de assets 3D na Fase 3.)
 - **Pendência legal / Steam (`RECURSOS.md`)**:
   - 6 faixas Ogg (`Menu`, `Obra`, `Passeio`, `Serra`, `Rua`, `Mar`) e WAVs em `AudioFonte/` foram gerados com **OpenAI Sound**.
   - Ilustrações `Varanda.png` e `Sala.png` (em `Casinha-Kit/Casinha/Arte/` e `Assets/Resources/`) foram geradas com **IA**.
   - **Diretriz**: planejar substituição por trilha/arte autorais ou licenciadas antes da publicação comercial (ou, se qualquer asset gerado por IA permanecer, realizar a declaração obrigatória na Steam).
-- **Cópia de segurança**: fontes estão duplicadas em `Assets/Fontes/` e `Assets/Resources/`.
+- **Fontes consolidadas**: arquivos `.ttf` duplicados removidos de `Casinha/Assets/Fontes/` (mantendo `OFL.txt` e os `.ttf` canônicos em `Casinha/Assets/Resources/`).
 
 ---
 
