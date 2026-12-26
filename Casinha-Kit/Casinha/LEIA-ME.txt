@@ -1,0 +1,32 @@
+CASINHA  /  Um canto do seu jeito.
+
+Comece pelo guia de identidade. Ele reúne as decisões de desenho, as referências
+e duas propostas de tela em 16:9. O arquivo Telas.html mostra os dois estudos
+estáticos em camadas editáveis. Abra no navegador após extrair a pasta inteira.
+
+MARCA
+Casinha.svg é a assinatura principal. O PNG transparente tem 2280 × 720 px.
+Casinha-folha e Casinha-creme usam um ponto simples no lugar de João.
+Icone-mini é a versão reduzida do ícone. Há PNGs de 16 a 1024 px.
+Joao é o personagem isolado. Os vetores da marca não dependem de fontes.
+
+ARTE
+Varanda e Sala são ilustrações de conceito geradas com IA e sem interface.
+Menu e Construcao mostram a aplicação gráfica. Não são capturas do jogo.
+Use os fundos separados dos controles para preservar o redimensionamento.
+Os botões nos estudos de tela não têm comportamento programado.
+
+INTERFACE
+Há 13 ícones de ação ou categoria em grade de 32 px e dois grafismos.
+Use Flor como marcador de foco e Cobogo como módulo para repetição.
+Mantenha os contornos e nomes das ferramentas visíveis durante a seleção.
+
+PALETA E FONTES
+Paleta.json contém oito cores em hexadecimal. Casinha.gpl é a paleta GIMP.
+Cada família tipográfica acompanha sua licença OFL. Preserve esses arquivos
+ao redistribuir as fontes. Fraunces é para títulos e DM Sans para leitura.
+
+VERIFICAÇÃO
+Os 21 SVGs foram carregados e rasterizados no Godot 4.8 em teste isolado.
+A integração ao projeto, o comportamento em outras proporções de tela
+e o desempenho na versão jogável ainda precisam de validação.

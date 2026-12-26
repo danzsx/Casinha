@@ -1,0 +1,53 @@
+# Unity generated & cache folders (also prevents heavy OneDrive/Git churn)
+/[Cc]asinha/[Ll]ibrary/
+/[Cc]asinha/[Tt]emp/
+/[Cc]asinha/[Oo]bj/
+/[Cc]asinha/[Bb]uild/
+/[Cc]asinha/[Bb]uilds/
+/[Cc]asinha/[Ll]ogs/
+/[Cc]asinha/[Uu]ser[Ss]ettings/
+/[Cc]asinha/[Mm]emory[Cc]aptures/
+/[Cc]asinha/[Rr]ecordings/
+/[Cc]asinha/.vs/
+/[Cc]asinha/.idea/
+/[Cc]asinha/.vscode/
+/[Cc]asinha/*.csproj
+/[Cc]asinha/*.unityproj
+/[Cc]asinha/*.sln
+/[Cc]asinha/*.suo
+/[Cc]asinha/*.tmp
+/[Cc]asinha/*.user
+/[Cc]asinha/*.userprefs
+/[Cc]asinha/*.pidb
+/[Cc]asinha/*.booproj
+/[Cc]asinha/*.svd
+/[Cc]asinha/*.pdb
+/[Cc]asinha/*.mdb
+/[Cc]asinha/*.opendb
+/[Cc]asinha/*.VC.db
+/[Cc]asinha/sysinfo.txt
+/[Cc]asinha/Assets/AssetStoreTools*
+/[Cc]asinha/Assets/Plugins/Editor/JetBrains*
+
+# Build outputs, distribution archives and raw external sources
+/Jogar/
+/Builds/
+/AudioFonte/
+*.zip
+*.7z
+
+# Local verification logs, temporary outputs and backups (keep JSON fixtures & RESULTADOS.md)
+/Verificacao/*.log
+/Verificacao/*.bak
+/Verificacao/teste.json
+/Verificacao/Antes/*.log
+/Verificacao/Antes/*.zip
+/Verificacao/Antes/*.png
+/Verificacao/*.png
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
